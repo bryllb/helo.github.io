@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+    <style>
+        @font-face {
+            font-family: 'SAO Welcome';
+            src: url('./SAOWelcome-Bold.otf') format('opentype');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        html,
+        body {
+            margin: 0;
+            font-family: 'SAO Welcome', sans-serif;
+        }
+
+        .stage {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100dvh;
+            width: 100%;
+        }
+
+        /* Notification button */
+        @keyframes fadeInOut {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.25;
+            }
+        }
+
+        .notif-btn {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            animation: fadeInOut 2s ease-in-out infinite;
+        }
+
+        .notif-btn img {
+            width: 42px;
+            height: 42px;
+            display: block;
+        }
+
+        .notif-btn[hidden],
+        .sachi-gift-btn[hidden] {
+            display: none;
+        }
+
+        /* Gift Box button (0deg / flat) */
+        .sachi-gift-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            font-family: 'SAO Welcome', sans-serif;
+            transform: rotate(0deg);
+            filter: drop-shadow(0 0 10px rgba(225, 245, 255, 0.45));
+            transition: transform 0.2s ease, filter 0.2s ease;
+            animation: giftReveal 0.35s ease-out;
+        }
+
+        .sachi-gift-btn:hover {
+            transform: translateY(-2px) scale(1.03);
+            filter: drop-shadow(0 0 16px rgba(235, 250, 255, 0.8));
+        }
+
+        .sachi-gift-btn:active {
+            transform: scale(0.97);
+        }
+
+        @keyframes giftReveal {
+            from {
+                opacity: 0;
+                transform: scale(0.92);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .gift-left,
+        .gift-right {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 54px;
+            background: rgba(244, 247, 249, 0.95);
+            color: #2c3539;
+        }
+
+        .gift-left {
+            width: 175px;
+            padding-right: 18px;
+            clip-path: polygon(
+                0% 18%,
+                88% 0%,
+                100% 50%,
+                88% 100%,
+                0% 82%
+            );
+            font-size: 1.55rem;
+            letter-spacing: 0.04em;
+        }
+
+        .gift-right {
+            width: 215px;
+            margin-left: -14px;
+            padding-left: 26px;
+            gap: 8px;
+            clip-path: polygon(
+                10% 50%,
+                0% 0%,
+                95% 14%,
+                100% 52%,
+                92% 100%,
+                0% 100%
+            );
+        }
+
+            .gift-from {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.52rem;
+        line-height: 0.85;
+        letter-spacing: 0;
+        color: #5a656a;
+        text-transform: lowercase;
+}
+
+
+        .gift-sender {
+            font-size: 1.65rem;
+            letter-spacing: 0.03em;
+        }
+    </style>
+</head>
+
+<body data-requires-auth="true">
+
+
+<body>
+ <div class="custom-cursor" aria-hidden="true"></div>
+
+<div class="stage">
+    <button type="button" id="notif-btn" class="notif-btn" aria-label="Open gift notification">
+        <img src="notif.png" alt="Notifications">
+    </button>
+
+    <button
+        type="button"
+        id="gift-btn"
+        class="sachi-gift-btn"
+        hidden
+    >
+        <span class="gift-left">Gift Box</span>
+        <span class="gift-right">
+            <span class="gift-from">from</span>
+            <span class="gift-sender">Bryll</span>
+        </span>
+    </button>
+</div>
+
+<div id="christmas-message" class="christmas-message" role="status" aria-live="polite" hidden>
+    <div id="holiday-message" class="christmas-message-copy">
+        <div>ハッピー・ホリデー、クララ。</div>
+        <p4 class="christmas-subtitle">Happy holidays, Klara.</p4>
+    </div>
+    <div id="love-message" class="christmas-message-copy" hidden>
+        ずっと、これを言いたいと思っていたんだ
+        <p4 class="christmas-subtitle">I've been wanting to say this.</p4>
+    </div>
+    <div id="while-message" class="christmas-message-copy" hidden>
+        しばらくの間
+        <p4 class="christmas-subtitle">for a while.</p4>
+    </div>
+    <div id="obvious-message" class="christmas-message-copy" hidden>
+        それに、明白なことだと思う…
+        <p4 class="christmas-subtitle">and i think it's obvious...</p4>
+    </div>
+    <div id="properly-message" class="christmas-message-copy" hidden>
+        きちんと言っておいたほうがいい。
+        <p4 class="christmas-subtitle">It's better if I say it properly.</p4>
+    </div>
+    <div id="have-message" class="christmas-message-copy" hidden>
+        私が持っているのは…
+        <p4 class="christmas-subtitle">That I have...</p4>
+    </div>
+    <div id="big-message" class="christmas-message-copy" hidden>
+        とびきり大きな
+        <p4 class="christmas-subtitle">A big fat.</p4>
+    </div>
+    <div id="crush-message" class="christmas-message-copy" hidden>
+        好き
+        <p4 class="christmas-subtitle">Crush.</p4>
+    </div>
+    <div id="to-you-message" class="christmas-message-copy" hidden>
+        あなたへ
+        <p4 class="christmas-subtitle">To you.</p4>
+    </div>
+    <div id="final-message" class="christmas-message-copy christmas-final-message" hidden>
+        <h3>Because: you're such a cool person (no one is literally cooler than you) TAPOS your cosplays are so gorgeous (peak), I know that i don't know that much about you pa and I hope I can change that... hahaha college na crush padin juskopo!‼️‼️
+            
+        </h3>
+    </div>
+    <div id="next-final-message" class="christmas-message-copy christmas-final-message" hidden>
+        <p>Everything about you is so beautiful, especially your soft features I just love sketching it tas USGSHEHSHAHAHAHAHA HELLO???? If i had to describe you in one word, i would choose captivating because you've captivated me so deep with your beauty I can't take my eyes off of you.</p>
+    </div>
+</div>
+
+
+    <script>
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const parallaxCursor = document.querySelector('.custom-cursor');
+        const strength = 40;
+
+        let targetBgX = 0;
+        let targetBgY = 0;
+        let currentBgX = 0;
+        let currentBgY = 0;
+
+        let targetCursorX = -100;
+        let targetCursorY = -100;
+        let currentCursorX = -100;
+        let currentCursorY = -100;
+        let hasMoved = false;
+
+        if (!prefersReducedMotion) {
+            window.addEventListener('pointermove', (e) => {
+                const nx = (e.clientX / window.innerWidth) * 2 - 1;
+                const ny = (e.clientY / window.innerHeight) * 2 - 1;
+
+                targetBgX = nx * strength;
+                targetBgY = ny * strength;
+
+                targetCursorX = e.clientX - 16;
+                targetCursorY = e.clientY - 16;
+                hasMoved = true;
+            });
+
+            function animate() {
+                currentBgX += (targetBgX - currentBgX) * 0.08;
+                currentBgY += (targetBgY - currentBgY) * 0.08;
+
+                document.documentElement.style.setProperty('--bg-x', `${currentBgX.toFixed(2)}px`);
+                document.documentElement.style.setProperty('--bg-y', `${currentBgY.toFixed(2)}px`);
+
+                if (parallaxCursor && hasMoved) {
+                    currentCursorX += (targetCursorX - currentCursorX) * 0.35;
+                    currentCursorY += (targetCursorY - currentCursorY) * 0.35;
+                    parallaxCursor.style.transform = `translate3d(${currentCursorX.toFixed(2)}px, ${currentCursorY.toFixed(2)}px, 0)`;
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            animate();
+        }
+
+    </script>
+</body>
+
+</html>

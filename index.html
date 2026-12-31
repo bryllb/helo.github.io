@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+    <style>
+    
+    @font-face {
+    font-family: 'SAO Welcome';
+    src: url('./SAOWelcome-Bold.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    font-family: 'SAO Welcome', sans-serif !important;
+}
+
+
+        html,
+        body {
+            margin: 0;
+            font-family: 'SAO Welcome', sans-serif;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font-family: inherit;
+        }
+
+        .login-card {
+            width: min(100% - 40px, 380px);
+            box-sizing: border-box;
+            margin: 12vh auto 0;
+            padding: 32px;
+            border: 1px solid rgb(255 255 255 / 18%);
+            border-radius: 16px;
+            background: rgba(204, 204, 204, 0.82);
+            color: #000000;
+            font-family: 'SAO Welcome', sans-serif;
+            text-align: center;
+            box-shadow: 0 16px 48px rgb(0 0 0 / 35%);
+        }
+
+        .login-card h1 {
+            margin: 0 0 8px;
+            font-size: 1.8rem;
+            font-weight: normal;
+        }
+
+        .login-card p {
+            margin: 0 0 24px;
+            color: #222222;
+            line-height: 1.5;
+        }
+
+        .login-card label {
+            display: block;
+            margin-bottom: 8px;
+            text-align: left;
+        }
+
+        .login-card input,
+        .login-card button,
+        .login-card .redirect-link {
+            box-sizing: border-box;
+            width: 100%;
+            min-height: 46px;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        .login-card input {
+            margin-bottom: 14px;
+            padding: 0 12px;
+            border: 1px solid #777;
+            background: #fff;
+            color: #000000;
+        }
+
+        .login-card button,
+        .login-card .redirect-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 14px;
+            border: 0;
+            background: #f4f4f4;
+            color: #111;
+            font-weight: normal;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .login-card button:hover,
+        .login-card .redirect-link:hover {
+            background: #d8d8d8;
+        }
+
+        #status {
+            min-height: 1.5em;
+            margin: 16px 0 0;
+        }
+
+        #redirect-link[hidden] {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="custom-cursor" aria-hidden="true"></div>
+    <main class="login-card">
+        <h1>Welcome</h1>
+        <p>Enter your name to continue.</p>
+        <form id="login-form">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <button id="submit-button" type="submit">Continue</button>
+        </form>
+        <p id="status" role="status" aria-live="polite"></p>
+        <a id="redirect-link" class="redirect-link" href="https://youtu.be/IxXFC1Y9qe4?si=GpNT6aMhu9Vi4Bjt" target="_blank" rel="noopener noreferrer" hidden>
+            Merry Christmas! Click me to watch a special video.
+        </a>
+    </main>
+</body>
+
+</html>
